@@ -56,7 +56,7 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:18:23.764Z  
+**Submitted:** 2026-12-09T15:51:48.706Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
@@ -71,14 +71,31 @@ int main()
         cin >> n;
         vector<int> B(n);
         for(int i = 0; i < n; i++)
+        {
             cin >> B[i];
-        int mine = *min_element(B.begin(), B.end());
-        int sum = accumulate(B.begin(), B.end(), 0);
-        int res = min(sum, (2 * n - 1) * mine);
-        cout << res << '\n';
+        }
+        sort(B.begin(), B.end());
+        long long ans = LLONG_MAX;
+        for(int i = 0; i < n; i++)
+        {
+            long long cost = 0;
+            int cnt = 0;
+            for(int j = i; j < n; j++)
+            {
+                if(B[j] < 2 * B[i])
+                {
+                    cost += B[j];
+                    cnt++;
+                }
+            }
+            cost += 2LL * B[i] * (n - cnt);
+            ans = min(ans, cost);
+        }
+        cout << ans << '\n';
     }
     return 0;
 }
+
 ```
 
 ---
