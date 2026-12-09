@@ -3,7 +3,7 @@ using namespace std;
 int main() 
 {
     int t;
-    ci>>t;
+    cin>>t;
     while(t--)
     {
         int n;
@@ -13,6 +13,10 @@ int main()
         {
             cin>>B[i];
         }
-        
+        int mine=*min_element(B.begin(),B.end());
+        int sum=accumulate(B.begin(),B.end(), 0);
+        int res = min(sum, (2 * n - 1) * mine);
+        cout<<res<<endl;
     }
+    return 0;
 }
