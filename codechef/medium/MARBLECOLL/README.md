@@ -56,7 +56,7 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T14:52:21.600Z  
+**Submitted:** 2026-12-09T15:15:43.375Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
@@ -64,7 +64,7 @@ using namespace std;
 int main() 
 {
     int t;
-    ci>>t;
+    cin>>t;
     while(t--)
     {
         int n;
@@ -74,8 +74,12 @@ int main()
         {
             cin>>B[i];
         }
-        
+        int mine=*min_element(B.begin(),B.end());
+        int sum=accumulate(B.begin(),B.end(), 0);
+        int res = min(sum, (2 * n - 1) * mine);
+        cout<<res<<endl;
     }
+    return 0;
 }
 
 ```
