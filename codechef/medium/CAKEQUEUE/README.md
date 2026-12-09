@@ -64,15 +64,33 @@ So the customers leave in the order $2, 4, 1, 3$.
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:53:41.788Z  
+**Submitted:** 2026-12-09T15:56:22.419Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
 using namespace std;
-
-int main() {
-	// your code goes here
-
+int main()
+{
+    int t;
+    cin >> t;
+    while(t--)
+    {
+        int n;
+        cin >> n;
+        vector<pair<long long,int>> v(n);
+        for(int i = 0; i < n; i++)
+        {
+            cin >> v[i].first;
+            v[i].second = i + 1;
+        }
+        sort(v.begin(), v.end());
+        for(int i = 0; i < n; i++)
+        {
+            cout << v[i].second << " ";
+        }
+        cout << '\n';
+    }
+    return 0;
 }
 
 ```
