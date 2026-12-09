@@ -56,32 +56,29 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:15:43.375Z  
+**Submitted:** 2026-12-09T15:18:23.764Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
 using namespace std;
-int main() 
+int main()
 {
     int t;
-    cin>>t;
+    cin >> t;
     while(t--)
     {
         int n;
-        cin>>n;
+        cin >> n;
         vector<int> B(n);
-        for(int i=0;i<n;i++)
-        {
-            cin>>B[i];
-        }
-        int mine=*min_element(B.begin(),B.end());
-        int sum=accumulate(B.begin(),B.end(), 0);
+        for(int i = 0; i < n; i++)
+            cin >> B[i];
+        int mine = *min_element(B.begin(), B.end());
+        int sum = accumulate(B.begin(), B.end(), 0);
         int res = min(sum, (2 * n - 1) * mine);
-        cout<<res<<endl;
+        cout << res << '\n';
     }
     return 0;
 }
-
 ```
 
 ---
